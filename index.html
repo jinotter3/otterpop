@@ -147,7 +147,7 @@
           ? 'intent://' + location.href.replace(/^https?:\/\//, '').replace(/#.*/, '') + '#Intent;scheme=' + location.protocol.slice(0, -1) + ';action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end'
           : 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);
         setTimeout(() => {
-          help.textContent = android ? '안 열리면 오른쪽 위 메뉴에서 ‘다른 브라우저로 열기’를 눌러 주세요.' : '안 열리면 아래쪽 공유 단추에서 ‘Safari로 열기’를 눌러 주세요.';
+          help.textContent = android ? '안 열리면 오른쪽 위 메뉴에서 ‘다른 브라우저로 열기’를 눌러 주세요.' : '안 열리면 아래쪽 공유 버튼에서 ‘Safari로 열기’를 눌러 주세요.';
           help.hidden = false;
         }, 1200);
       };
@@ -161,12 +161,12 @@
     function stays() { try { return localStorage.getItem('otterpop.stay') === '1' } catch { return false } }
 
     const loader = document.createElement('script');
-    loader.src = 'Build/048a32e28ae62818433ed5b3007cef63.loader.js';
+    loader.src = 'Build/14d3254f86ddec1cc3351be9af2f513e.loader.js';
     loader.onerror = fail;
     loader.onload = async () => {
       try {
         await createUnityInstance(canvas, {
-          dataUrl: 'Build/3189f3a657cf457d7d226e23765f6853.data.unityweb', frameworkUrl: 'Build/6256a8896649f472ba44c81d412ffe53.framework.js.unityweb', codeUrl: 'Build/ea94a839b106eb7ad4634b0829bca856.wasm.unityweb',
+          dataUrl: 'Build/c1db229c2e8cb25d9f0b578fd185967c.data.unityweb', frameworkUrl: 'Build/6256a8896649f472ba44c81d412ffe53.framework.js.unityweb', codeUrl: 'Build/9ea99d80d8e5e5238046d488d9847e4e.wasm.unityweb',
           streamingAssetsUrl: 'StreamingAssets',
           companyName: 'OtterPop', productName: '해달원정대', productVersion: '0.1.0',
           // Let Unity match the DOM size. Limit render cost on high-DPI screens.
