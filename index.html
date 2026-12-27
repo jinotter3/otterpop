@@ -161,12 +161,12 @@
     function stays() { try { return localStorage.getItem('otterpop.stay') === '1' } catch { return false } }
 
     const loader = document.createElement('script');
-    loader.src = 'Build/14d3254f86ddec1cc3351be9af2f513e.loader.js';
+    loader.src = 'Build/c97410464890b1942907d1e9ec322279.loader.js';
     loader.onerror = fail;
     loader.onload = async () => {
       try {
         await createUnityInstance(canvas, {
-          dataUrl: 'Build/c1db229c2e8cb25d9f0b578fd185967c.data.unityweb', frameworkUrl: 'Build/6256a8896649f472ba44c81d412ffe53.framework.js.unityweb', codeUrl: 'Build/9ea99d80d8e5e5238046d488d9847e4e.wasm.unityweb',
+          dataUrl: 'Build/e5dcdfd26eaad003660e840ba1b02f5d.data.unityweb', frameworkUrl: 'Build/64fb81324c66d62190c0eaaaabac1e98.framework.js.unityweb', codeUrl: 'Build/d43656fec068331f1ba37001fd048572.wasm.unityweb',
           streamingAssetsUrl: 'StreamingAssets',
           companyName: 'OtterPop', productName: '해달원정대', productVersion: '0.1.0',
           // Let Unity match the DOM size. Limit render cost on high-DPI screens.
