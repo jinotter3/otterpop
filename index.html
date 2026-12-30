@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#53c8d2">
-  <title>해달원정대</title>
+  <title>포포원정대: 해달의 모험</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23163b56'/%3E%3Cpath fill='%23ffda5a' d='M16 3l4 8 9 1-7 7 2 9-8-5-8 5 2-9-7-7 9-1Z'/%3E%3C/svg%3E">
   <style>
     * { box-sizing: border-box }
@@ -39,6 +39,7 @@
     @keyframes float { 50% { transform: translateY(-5px) } }
     @media (prefers-reduced-motion: reduce) { #face { animation: none } }
     h1 { margin: .25em 0 .65em; font-size: clamp(24px, 6vh, 46px); letter-spacing: -.07em; font-weight: 1000 }
+    h1 small { display: table; margin: .35em auto 0; padding: .3em .95em; border-radius: 9em; background: #f0545c; color: #fff; font-size: .46em; letter-spacing: -.03em }
     progress {
       appearance: none; -webkit-appearance: none; border: 3px solid #163b56;
       width: min(72%, 260px); height: 20px; border-radius: 20px; overflow: hidden;
@@ -75,7 +76,7 @@
   </svg>
   <main>
     <canvas id="unity-canvas" width="720" height="1280" tabindex="0"
-            aria-label="해달원정대. 끌어서 걸어가면 자동으로 채집하고 공격해요. 동굴에서는 손을 떼서 공격해요."></canvas>
+            aria-label="포포원정대: 해달의 모험. 끌어서 걸어가면 자동으로 채집하고 공격해요. 동굴에서는 손을 떼서 공격해요."></canvas>
     <div id="splash">
       <svg id="popo" viewBox="0 0 220 154" aria-hidden="true">
         <ellipse cx="110" cy="134" rx="104" ry="13" fill="#43bbc4"/>
@@ -99,7 +100,7 @@
         </g>
         <path d="M18 135q25-5 54 0t67 0 64-1" fill="none" stroke="#e6fffd" stroke-width="5" stroke-linecap="round"/>
       </svg>
-      <h1>해달원정대</h1>
+      <h1 aria-label="포포원정대: 해달의 모험">포포원정대<small>해달의 모험</small></h1>
       <progress value="0" max="100" aria-label="게임 로딩"></progress>
       <p id="status" role="status">원정 준비 중</p>
       <p id="keys">끌어서 이동하면 자동으로 채집하고 싸워요</p>
@@ -160,15 +161,28 @@
     }
     function stays() { try { return localStorage.getItem('otterpop.stay') === '1' } catch { return false } }
 
+    // After a phone call or a change of apps iOS leaves the sound "interrupted". Unity only wakes one that is "suspended".
+    const Sound = window.AudioContext || window.webkitAudioContext;
+    if (Sound) {
+      const voices = window.voices = [];
+      window.AudioContext = class extends Sound { constructor(...a) { super(...a); voices.push(this) } };
+      const wake = () => {
+        if (!document.hidden) for (const v of voices) if (v.state !== 'running' && v.state !== 'closed') v.resume().catch(() => {});
+      };
+      for (const e of ['touchend', 'pointerup', 'click', 'keydown']) addEventListener(e, wake, {capture: true, passive: true});
+      for (const e of ['pageshow', 'focus']) addEventListener(e, wake);
+      document.addEventListener('visibilitychange', wake);
+    }
+
     const loader = document.createElement('script');
-    loader.src = 'Build/9db814d1b24434f63d70a65a86205ce9.loader.js';
+    loader.src = 'Build/ccdd9642df248f1d5a7b0d96f0ae018d.loader.js';
     loader.onerror = fail;
     loader.onload = async () => {
       try {
         await createUnityInstance(canvas, {
-          dataUrl: 'Build/220fd60450b9f3af2b6978d4446cd427.data.unityweb', frameworkUrl: 'Build/58a8dab287c548d36e806d4be7b88f48.framework.js.unityweb', codeUrl: 'Build/abf00421b80972db0838755d47658fe2.wasm.unityweb',
+          dataUrl: 'Build/2986c79fe125ed0e33ede4d7d8d893cd.data.unityweb', frameworkUrl: 'Build/64f439c8971a2b5bf19502403d8d7a7d.framework.js.unityweb', codeUrl: 'Build/4f9fafc322bf097e7d08fc2f52424b6f.wasm.unityweb',
           streamingAssetsUrl: 'StreamingAssets',
-          companyName: 'OtterPop', productName: '해달원정대', productVersion: '0.1.0',
+          companyName: 'OtterPop', productName: '포포원정대', productVersion: '0.1.0',
           // Let Unity match the DOM size. Limit render cost on high-DPI screens.
           devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2, 840 / canvas.clientWidth),
           showBanner: (text, type) => type === 'error' ? fail(text) : console.warn(text)
